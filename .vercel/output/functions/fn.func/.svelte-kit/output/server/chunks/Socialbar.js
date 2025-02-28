@@ -1,4 +1,4 @@
-import { a2 as fallback, a3 as attr, a4 as clsx, Z as bind_props, ab as stringify } from "./index.js";
+import { v as fallback, w as attr, x as clsx, n as bind_props, C as stringify } from "./index3.js";
 /* empty css        */
 function Navbar($$payload, $$props) {
   let navBorderColor = fallback($$props["navBorderColor"], "border-gray-200");

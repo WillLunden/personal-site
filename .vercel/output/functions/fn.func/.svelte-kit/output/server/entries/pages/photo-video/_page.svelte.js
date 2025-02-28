@@ -1,4 +1,4 @@
-import { a0 as sanitize_props, a1 as rest_props, Q as push, V as getContext, a2 as fallback, a5 as spread_attributes, a4 as clsx, _ as slot, aa as element, Z as bind_props, T as pop, $ as ensure_array_like, a3 as attr, a7 as head, W as escape_html } from "../../../chunks/index.js";
+import { t as sanitize_props, u as rest_props, p as push, j as getContext, v as fallback, y as spread_attributes, x as clsx, o as slot, B as element, n as bind_props, h as pop, q as ensure_array_like, w as attr, z as head, k as escape_html } from "../../../chunks/index3.js";
 import { N as Navbar, S as Socialbar } from "../../../chunks/Socialbar.js";
 import { twMerge } from "tailwind-merge";
 import { T as Tabs, a as TabItem } from "../../../chunks/Tabs.js";
@@ -596,7 +596,7 @@ function _page($$payload) {
   let activeTab = 0;
   let selectedTag = "all";
   let currentPage = 1;
-  let pageSize = 9;
+  let pageSize = 6;
   filteredPhotos = photos;
   totalPages = Math.ceil(filteredPhotos.length / pageSize);
   pagedPhotos = filteredPhotos.slice((currentPage - 1) * pageSize, currentPage * pageSize);
@@ -606,9 +606,10 @@ function _page($$payload) {
     $$payload2.out += `<meta name="description" content="Photo and video gallery">`;
   });
   Navbar($$payload, { activePage: "photo-video" });
-  $$payload.out += `<!----> <div class="m-6 mx-auto flex max-w-5xl flex-col justify-center text-center"><h1 class="mb-4 text-4xl"><i class="fa fa-camera" aria-hidden="true"></i> Photos &amp; Videos</h1> <p class="text-lg">Photography, videography, and animation have been hobbies of mine for years. While I mostly do
-		it for fun, I've also shot for live bands, scientific journals, product features, and more. I
-		primarily use a Canon 6D DSLR.</p> `;
+  $$payload.out += `<!----> <div class="m-6 mx-auto flex max-w-5xl flex-col justify-center text-center"><h1 class="mb-4 text-4xl"><i class="fa fa-camera" aria-hidden="true"></i> Photos &amp; Videos</h1> <p class="text-lg">Photography, videography, and animation have been hobbies of mine for
+		years. While I mostly do it for fun, I've also shot for live bands,
+		scientific journals, product features, and more. I primarily use a Canon
+		6D DSLR.</p> `;
   Tabs($$payload, {
     style: "default",
     class: "mt-4",
@@ -674,7 +675,7 @@ function _page($$payload) {
           });
           $$payload3.out += `<!----></div> `;
           Gallery($$payload3, {
-            items: galleryItems,
+            items: [],
             class: "min-h-5xlmax-w-5xl m-auto grid-cols-2 flex-col items-center justify-center gap-4 text-center md:grid-cols-3",
             children: ($$payload4) => {
               const each_array = ensure_array_like(galleryItems);
@@ -715,8 +716,9 @@ function _page($$payload) {
         title: "Videos",
         children: ($$payload3) => {
           const each_array_2 = ensure_array_like(videos);
-          $$payload3.out += `<h2 class="mt-4 mb-6 text-2xl font-semibold">Videos</h2> <p class="mb-6 text-lg">Here are some videos I've produced and/or performed in over the years. Most of them are
-				guitar playthroughs, but there are also music videos and gear demos.</p> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><!--[-->`;
+          $$payload3.out += `<h2 class="mt-4 mb-6 text-2xl font-semibold">Videos</h2> <p class="mb-6 text-lg">Here are some videos I've produced and/or performed in over the
+				years. Most of them are guitar playthroughs, but there are also
+				music videos and gear demos.</p> <div class="grid grid-cols-1 gap-6 md:grid-cols-3"><!--[-->`;
           for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
             let vid = each_array_2[$$index_2];
             $$payload3.out += `<div class="flex flex-col items-center justify-center"><a${attr("href", vid.url)} target="_blank" rel="noopener noreferrer"><img${attr("src", vid.thumbnail)}${attr("alt", vid.title)} class="mb-2 rounded shadow-md"></a> <p class="text-center text-gray-800">${escape_html(vid.title)}</p></div>`;

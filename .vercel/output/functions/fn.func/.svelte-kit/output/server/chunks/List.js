@@ -1,4 +1,4 @@
-import { a0 as sanitize_props, a1 as rest_props, a2 as fallback, aa as element, Z as bind_props, T as pop, Q as push, _ as slot, a5 as spread_attributes, a4 as clsx } from "./index.js";
+import { t as sanitize_props, u as rest_props, v as fallback, B as element, n as bind_props, h as pop, p as push, o as slot, y as spread_attributes, x as clsx } from "./index3.js";
 import { twMerge } from "tailwind-merge";
 function Heading($$payload, $$props) {
   const $$sanitized_props = sanitize_props($$props);

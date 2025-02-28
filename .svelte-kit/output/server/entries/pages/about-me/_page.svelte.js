@@ -1,4 +1,4 @@
-import { a7 as head } from "../../../chunks/index.js";
+import { z as head } from "../../../chunks/index3.js";
 import "clsx";
 import { T as Tabs, a as TabItem } from "../../../chunks/Tabs.js";
 import { H as Heading, L as List, a as Li } from "../../../chunks/List.js";

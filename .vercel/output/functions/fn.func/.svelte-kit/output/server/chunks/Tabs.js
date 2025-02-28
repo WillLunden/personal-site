@@ -1,5 +1,5 @@
-import { a0 as sanitize_props, a1 as rest_props, Q as push, a2 as fallback, V as getContext, a3 as attr, a5 as spread_attributes, a4 as clsx, _ as slot, W as escape_html, Z as bind_props, T as pop, S as setContext } from "./index.js";
-import { w as writable } from "./index3.js";
+import { t as sanitize_props, u as rest_props, p as push, v as fallback, j as getContext, w as attr, y as spread_attributes, x as clsx, o as slot, k as escape_html, n as bind_props, h as pop, s as setContext } from "./index3.js";
+import { w as writable } from "./index2.js";
 import { twMerge } from "tailwind-merge";
 function TabItem($$payload, $$props) {
   const $$sanitized_props = sanitize_props($$props);

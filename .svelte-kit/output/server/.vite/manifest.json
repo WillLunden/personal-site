@@ -12,22 +12,22 @@
     "file": "chunks/List.js",
     "name": "List",
     "imports": [
-      "_index.js"
+      "_index3.js"
     ]
   },
   "_SidebarGroup.js": {
     "file": "chunks/SidebarGroup.js",
     "name": "SidebarGroup",
     "imports": [
-      "_index.js",
-      "_index3.js"
+      "_index3.js",
+      "_index2.js"
     ]
   },
   "_Socialbar.js": {
     "file": "chunks/Socialbar.js",
     "name": "Socialbar",
     "imports": [
-      "_index.js"
+      "_index3.js"
     ],
     "css": [
       "_app/immutable/assets/all.ZOt6yzgZ.css"
@@ -47,8 +47,8 @@
     "file": "chunks/Tabs.js",
     "name": "Tabs",
     "imports": [
-      "_index.js",
-      "_index3.js"
+      "_index3.js",
+      "_index2.js"
     ]
   },
   "_all.ZOt6yzgZ.css": {
@@ -60,8 +60,8 @@
     "name": "client",
     "imports": [
       "_exports.js",
-      "_index3.js",
-      "_index.js"
+      "_index2.js",
+      "_index3.js"
     ]
   },
   "_equality.js": {
@@ -82,15 +82,15 @@
   },
   "_index2.js": {
     "file": "chunks/index2.js",
-    "name": "index"
+    "name": "index",
+    "imports": [
+      "_index3.js",
+      "_equality.js"
+    ]
   },
   "_index3.js": {
     "file": "chunks/index3.js",
-    "name": "index",
-    "imports": [
-      "_index.js",
-      "_equality.js"
-    ]
+    "name": "index"
   },
   "_index4.js": {
     "file": "chunks/index4.js",
@@ -100,7 +100,7 @@
     "file": "chunks/internal.js",
     "name": "internal",
     "imports": [
-      "_index.js",
+      "_index3.js",
       "_equality.js"
     ]
   },
@@ -142,7 +142,7 @@
     "src": "node_modules/@sveltejs/kit/src/runtime/components/svelte-5/error.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
+      "_index3.js",
       "_client.js"
     ]
   },
@@ -152,11 +152,10 @@
     "src": "node_modules/@sveltejs/kit/src/runtime/server/index.js",
     "isEntry": true,
     "imports": [
-      "_index.js",
       "_internal.js",
-      "_index2.js",
+      "_index.js",
       "_exports.js",
-      "_index3.js"
+      "_index2.js"
     ]
   },
   "src/routes/+layout.svelte": {
@@ -165,7 +164,7 @@
     "src": "src/routes/+layout.svelte",
     "isEntry": true,
     "css": [
-      "_app/immutable/assets/_layout.TAfwxwrQ.css",
+      "_app/immutable/assets/_layout.Bo3CWAp5.css",
       "_app/immutable/assets/all.ZOt6yzgZ.css"
     ],
     "assets": [
@@ -185,8 +184,7 @@
     "src": "src/routes/+page.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
-      "_client.js",
+      "_index3.js",
       "_Socialbar.js"
     ],
     "css": [
@@ -210,7 +208,7 @@
     "src": "src/routes/about-me/+page.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
+      "_index3.js",
       "_Tabs.js",
       "_List.js",
       "_client.js",
@@ -236,7 +234,7 @@
     "src": "src/routes/blog/+layout.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
+      "_index3.js",
       "_SidebarGroup.js",
       "_Socialbar.js"
     ]
@@ -262,7 +260,7 @@
     "src": "src/routes/blog/[slug]/+page.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
+      "_index3.js",
       "_html.js"
     ]
   },
@@ -273,7 +271,7 @@
     "isEntry": true,
     "imports": [
       "_index4.js",
-      "_index2.js"
+      "_index.js"
     ]
   },
   "src/routes/music/+page.svelte": {
@@ -282,7 +280,7 @@
     "src": "src/routes/music/+page.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
+      "_index3.js",
       "_Socialbar.js",
       "_List.js"
     ],
@@ -306,7 +304,7 @@
     "src": "src/routes/photo-video/+page.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
+      "_index3.js",
       "_Socialbar.js",
       "_Tabs.js"
     ]
@@ -317,7 +315,7 @@
     "src": "src/routes/publications/+page.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
+      "_index3.js",
       "_Socialbar.js",
       "_Tabs.js"
     ]
@@ -328,7 +326,7 @@
     "src": "src/routes/whisky/+layout.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
+      "_index3.js",
       "_SidebarGroup.js",
       "_Socialbar.js"
     ],
@@ -360,7 +358,7 @@
     "src": "src/routes/whisky/[slug]/+page.svelte",
     "isEntry": true,
     "imports": [
-      "_index.js",
+      "_index3.js",
       "_html.js"
     ]
   },
@@ -371,7 +369,7 @@
     "isEntry": true,
     "imports": [
       "_index4.js",
-      "_index2.js"
+      "_index.js"
     ]
   }
 }

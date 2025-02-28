@@ -1,4 +1,4 @@
-import { a7 as head } from "../../../chunks/index.js";
+import { z as head } from "../../../chunks/index3.js";
 import { N as Navbar, S as Socialbar } from "../../../chunks/Socialbar.js";
 /* empty css                      */
 import "clsx";

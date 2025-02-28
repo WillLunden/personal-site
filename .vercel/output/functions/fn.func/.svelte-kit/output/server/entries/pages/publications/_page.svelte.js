@@ -1,4 +1,4 @@
-import { a7 as head, a3 as attr } from "../../../chunks/index.js";
+import { z as head, w as attr } from "../../../chunks/index3.js";
 import { N as Navbar, S as Socialbar } from "../../../chunks/Socialbar.js";
 import { T as Tabs, a as TabItem } from "../../../chunks/Tabs.js";
 function _page($$payload) {

@@ -1,7 +1,7 @@
 import "clsx";
 import "./exports.js";
-import { w as writable } from "./index3.js";
-import { a9 as noop } from "./index.js";
+import { w as writable } from "./index2.js";
+import { A as noop } from "./index3.js";
 const SNAPSHOT_KEY = "sveltekit:snapshot";
 const SCROLL_KEY = "sveltekit:scroll";
 function create_updated_store() {
