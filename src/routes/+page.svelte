@@ -20,7 +20,7 @@
 		<h1>Will Lunden, PhD</h1>
 		<div>
 			<p class="lede">
-				I'm a senior staff applied scientist at IonQ, with over 15 years in physics research, machine learning and software development. I'm
+				I'm a technical professional with over 15 years in physics research, machine learning and software development. I'm
 				also a musician, frequent traveler, whisky collector and hobbyist photographer.
 			</p>
 			<p class="hint">
@@ -33,11 +33,14 @@
 
 <section class="band">
 	<div class="head">
-		<h2>Papers on ultracold atoms and optical clocks</h2>
-		<a href="/publications">All {papers.length} papers</a>
+		<h2>Some science I've worked on</h2>
 	</div>
-	<div class="grid3">
+	<div class="cards">
 		{#each papers.slice(0, 3) as paper}<PaperCard {paper} heading="h3" />{/each}
+		<a class="more" href="/publications">
+			<span class="big">See more</span>
+			<span>All {papers.length} papers →</span>
+		</a>
 	</div>
 </section>
 
@@ -103,6 +106,42 @@
 		justify-content: space-between;
 		gap: 0.5rem 2rem;
 		margin-bottom: 1.8rem;
+	}
+	.cards {
+		display: grid;
+		gap: 1.25rem;
+	}
+	.more {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.6rem;
+		min-height: 12rem;
+		padding: 1.6rem 1.5rem;
+		border-radius: 6px;
+		background: var(--ink);
+		color: var(--bg);
+		font-weight: 600;
+		transition: background 0.2s;
+	}
+	.more:hover {
+		background: white;
+	}
+	.big {
+		font-size: clamp(2.2rem, 2.8vw, 3.2rem);
+		font-stretch: 118%;
+		letter-spacing: -0.015em;
+		line-height: 1;
+	}
+	@media (min-width: 700px) {
+		.cards {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	@media (min-width: 1200px) {
+		.cards {
+			grid-template-columns: repeat(4, 1fr);
+		}
 	}
 	.photos {
 		padding-top: clamp(2.5rem, 6vw, 5.5rem);
