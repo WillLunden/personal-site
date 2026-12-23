@@ -1,11 +1,14 @@
-<script>
-	export let data;
+<script lang="ts">
+	let { data } = $props();
 	// data.post contains { slug, title, date, content }
 </script>
 
-<h1 class="mb-4 text-2xl font-bold">{data.post.title}</h1>
-<p class="mb-6 text-gray-600 italic">Published: {data.post.date}</p>
+<svelte:head><title>{data.post.title} | Will Lunden</title></svelte:head>
 
-<div class="prose max-w-none">
-	{@html data.post.content}
-</div>
+<article class="band">
+	<h1>{data.post.title}</h1>
+	<p class="lede mt-4">{data.post.date}</p>
+	<div class="mt-8 max-w-2xl space-y-4">
+		{@html data.post.content}
+	</div>
+</article>

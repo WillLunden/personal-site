@@ -1,225 +1,121 @@
-<script>
-	// @ts-ignore
-	import Navbar from '../Navbar.svelte';
-	import '@fortawesome/fontawesome-free/css/all.min.css';
-	import { List, Li, Heading, Tabs, TabItem } from 'flowbite-svelte';
-	import Socialbar from '../Socialbar.svelte';
+<script lang="ts">
+	import Video from '$lib/Video.svelte';
 
-	let activeTab = 0;
+	const nod = 'https://thebeastofnod.bandcamp.com/album/';
+	const mimesis = 'https://mimesisprog.bandcamp.com/album/';
+	const spotify = 'https://open.spotify.com/';
+	const releases = [
+		{ year: 2022, title: 'Trilogy', by: 'Mimesis, EP', href: mimesis + 'trilogy' },
+		{ year: 2021, title: 'Multiversal', by: 'The Beast of Nod, LP, featuring Joe Satriani and Michael Angelo Batio', href: nod + 'multiversal' },
+		{ year: 2020, title: 'Episode 1', by: 'Pariahblaster, single', href: 'https://pariahblaster.bandcamp.com/track/episode-1-a-wizard-departs' },
+		{ year: 2019, title: 'Mimesis', by: 'Mimesis, EP', href: mimesis + 'mimesis' },
+		{ year: 2018, title: 'Vampira: Disciple of Chaos', by: 'The Beast of Nod, LP', href: nod + 'vampira-disciple-of-chaos' },
+		{ year: 2015, title: 'Arrival', by: 'The Beast of Nod, EP', href: nod + 'cephalopod-of-doom-2' },
+		{ year: 2014, title: 'Enter the Land of Nod', by: 'The Beast of Nod, EP' }
+	];
+	const guest = [
+		{ year: 2023, title: 'Riftwalker', by: 'Archaeologist, Elements', href: spotify + 'track/3064UeTDC0w5kHVuKzhN2s' },
+		{ year: 2021, title: 'Gomorrah', by: 'The Last King, Chaos Theory', href: spotify + 'track/01NIQVCIQItZN5KZ0NSFaa' },
+		{ year: 2021, title: 'Tormented Sanity', by: 'Mortem Obscuram, Eradication of the Human Endeavor', href: spotify + 'track/5a9cyYixFgs7bO3kGUvWD2' },
+		{ year: 2021, title: 'A Fallen Kingdom', by: 'Mortem Obscuram, Eradication of the Human Endeavor', href: spotify + 'track/2WaYY3igdyjZZIpIlpPWfa' },
+		{ year: 2019, title: 'Majesteon', by: 'Eddie Shifflet, single', href: spotify + 'album/379jEP3o7PX4kiLMdVzc6O' }
+	];
+	const videos = [
+		{ id: 'bR1KBHGUt9Y', title: 'Mimesis: The Captain (music video)' },
+		{ id: '22wQFXOskJw', title: 'Mimesis: CTRL ALT DEL, featuring Haydee Irizarry (music video)' },
+		{ id: '7frXnOl8TKA', title: 'Contemporary Calamity (guitar playthrough)' },
+		{ id: '1pHPo1kcxGY', title: 'The Beast of Nod: Multiversal (full album stream)' }
+	];
 </script>
 
+{#snippet list(items: { year: number; title: string; by: string; href?: string }[])}
+	<ul>
+		{#each items as r}
+			<li>
+				<span class="dim">{r.year}</span>
+				<h3>{#if r.href}<a href={r.href} target="_blank" rel="noopener">{r.title}</a>{:else}{r.title}{/if}</h3>
+				<span class="dim">{r.by}</span>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <svelte:head>
-	<title>Will Lunden</title>
-	<meta name="description" content="Will Lunden Home Page" />
+	<title>Music | Will Lunden</title>
+	<meta name="description" content="Albums, guest solos and videos by guitarist Will Lunden" />
 </svelte:head>
 
-<Navbar activePage="music" />
-
-<!-- MAIN CONTENT CENTERED -->
-<div
-	class="text-align-lef light m-6 mx-auto flex min-h-screen max-w-5xl flex-col pr-5 pl-5 text-left"
->
-	<h1 class="mb-4 text-4xl">
-		<i class="fa fa-music" aria-hidden="true"></i>
-		My Musical Releases
-	</h1>
-
-	<p class="text-gray-500 dark:text-gray-500">
-		I've been playing guitar for over 25 years and have written several albums of original music,
-		primarily with my groups The Beast of Nod and Mimesis. I've also made guest appearances on
-		several other albums. Here's a list of my original releases and guest appearances.
-	</p>
-
-	<Heading
-		tag="h2"
-		customSize="text-lg font-semibold"
-		class="mb-2 text-lg font-semibold text-black dark:text-black ">Original Releases</Heading
-	>
-
-	<List tag="ul" class="space-y-1 text-gray-500 dark:text-gray-500" list="none">
-		<Li>
-			2022 / Mimesis
-			<a
-				href="https://mimesisprog.bandcamp.com/album/trilogy"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Trilogy (EP)
-			</a>
-		</Li>
-		<Li>
-			2021 / The Beast of Nod
-			<a
-				href="https://thebeastofnod.bandcamp.com/album/multiversal"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Multiversal (LP)
-			</a>
-			(Featuring Joe Satriani and Michael Angelo Batio)
-		</Li>
-		<Li>
-			2020 / Pariahblaster
-			<a
-				href="https://pariahblaster.bandcamp.com/track/episode-1-a-wizard-departs"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Episode 1 (Single)
-			</a>
-		</Li>
-		<Li>
-			2019 / Mimesis
-			<a
-				href="https://mimesisprog.bandcamp.com/album/mimesis"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Mimesis (EP)
-			</a>
-		</Li>
-		<Li>
-			2018 / The Beast of Nod
-			<a
-				href="https://thebeastofnod.bandcamp.com/album/vampira-disciple-of-chaos"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Vampira: Disciple of Chaos (LP)
-			</a>
-		</Li>
-		<Li>
-			2015 / The Beast of Nod
-			<a
-				href="https://thebeastofnod.bandcamp.com/album/cephalopod-of-doom-2"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Arrival (EP)
-			</a>
-		</Li>
-		<Li>
-			2014 / The Beast of Nod
-			<a target="_blank" class="text-blue-700 hover:underline"> Enter the Land of Nod (EP) </a>
-		</Li>
-	</List>
-
-	<Heading
-		tag="h2"
-		customSize="text-lg font-semibold"
-		class="mt-4 mb-2 text-lg font-semibold text-black dark:text-black ">Guest Appearances</Heading
-	>
-
-	<List tag="ul" class="space-y-1 text-gray-500 dark:text-gray-500" list="none">
-		<Li>
-			2023 / Archaeologist
-			<a
-				href="https://open.spotify.com/track/3064UeTDC0w5kHVuKzhN2s"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Elements
-			</a>
-			(Guitar Solo on track Riftwalker)
-		</Li>
-
-		<Li>
-			2021 / The Last King
-			<a
-				href="https://open.spotify.com/track/01NIQVCIQItZN5KZ0NSFaa"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Chaos Theory (LP)
-			</a>
-			(Guitar Solo on track Gomorrah)
-		</Li>
-
-		<Li>
-			2021 / Mortem Obscuram
-			<a
-				href="https://open.spotify.com/track/5a9cyYixFgs7bO3kGUvWD2"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Eradication of the Human Endeavor (LP)
-			</a>
-			(Guitar Solo on track Tormented Sanity)
-		</Li>
-
-		<Li>
-			2021 / Mortem Obscuram
-			<a
-				href="https://open.spotify.com/track/2WaYY3igdyjZZIpIlpPWfa"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Eradication of the Human Endeavor (LP)
-			</a>
-			(Guitar Solo on track A Fallen Kingdom)
-		</Li>
-
-		<Li>
-			2019 / Eddie Shifflet
-			<a
-				href="https://open.spotify.com/album/379jEP3o7PX4kiLMdVzc6O"
-				target="_blank"
-				class="text-blue-700 hover:underline"
-			>
-				Majesteon (Single)
-			</a>
-			(Guitar Solos on track Majesteon)
-		</Li>
-	</List>
-
-	<Heading
-		tag="h2"
-		customSize="text-lg font-semibold"
-		class="mt-4 mb-2 text-lg font-semibold text-black dark:text-black "
-		>Some Video Highlights</Heading
-	>
-
-	<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-		<iframe
-			class="aspect-video w-full"
-			src="https://www.youtube.com/embed/bR1KBHGUt9Y?si=VWuMT6fA4w7dJe57"
-			title="YouTube video player"
-			frameborder="0"
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-			referrerpolicy="strict-origin-when-cross-origin"
-			allowfullscreen
-		></iframe>
-
-		<iframe
-			class="aspect-video w-full"
-			src="https://www.youtube.com/embed/22wQFXOskJw?si=jDmuUWLWhWy657Y6"
-			title="YouTube video player"
-			frameborder="0"
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-			referrerpolicy="strict-origin-when-cross-origin"
-			allowfullscreen
-		></iframe>
-
-		<iframe
-			class="aspect-video w-full"
-			src="https://www.youtube.com/embed/7frXnOl8TKA?si=ODZBaZg3KvmQ5Tip"
-			title="YouTube video player"
-			frameborder="0"
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-			referrerpolicy="strict-origin-when-cross-origin"
-			allowfullscreen
-		></iframe>
-
-		<iframe
-			class="aspect-video w-full"
-			src="https://www.youtube.com/embed/1pHPo1kcxGY?si=NR4yWldry3YPSJpC"
-			title="YouTube video player"
-			frameborder="0"
-			allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-			referrerpolicy="strict-origin-when-cross-origin"
-			allowfullscreen
-		></iframe>
+<div class="top">
+	<div class="copy">
+		<h1>Music</h1>
+		<p class="lede">
+			I've been playing guitar for over 25 years and have written several albums of original music,
+			primarily with The Beast of Nod and Mimesis. I also teach the science behind the instrument at
+			<a href="https://www.physicsofshred.com" target="_blank" rel="noopener">Physics of Shred</a>.
+		</p>
 	</div>
+	<img src="/small/IMG_9634.jpg" alt="Fractal Audio Axe-Fx III guitar processor in the dark" width="2048" height="1152" />
 </div>
 
-<Socialbar />
+<section class="band">
+	<h2>Releases</h2>
+	{@render list(releases)}
+</section>
+
+<section class="band guest">
+	<h2>Guest solos</h2>
+	{@render list(guest)}
+</section>
+
+<section class="band">
+	<h2>Videos</h2>
+	<div class="grid3">
+		{#each videos as v}<Video {...v} />{/each}
+	</div>
+</section>
+
+<style>
+	.top {
+		display: grid;
+		background: #000;
+	}
+	.top img {
+		width: 100%;
+		height: 100%;
+		max-height: 38rem;
+		object-fit: cover;
+	}
+	.copy {
+		display: grid;
+		gap: 1.2rem;
+		align-content: center;
+		padding: 2.5rem var(--gutter);
+	}
+	h2 {
+		margin-bottom: 1.5rem;
+	}
+	.guest {
+		background: var(--panel);
+	}
+	li {
+		display: grid;
+		gap: 0.1rem 2rem;
+		padding: 1.1rem 0;
+		border-bottom: 1px solid #ffffff1f;
+	}
+	h3 {
+		font-size: clamp(1.3rem, 2.6vw, 2rem);
+	}
+	.dim {
+		color: var(--dim);
+	}
+	@media (min-width: 900px) {
+		.top {
+			grid-template-columns: 1fr 1.3fr;
+		}
+		li {
+			grid-template-columns: 5rem 1.2fr 1fr;
+			align-items: baseline;
+		}
+	}
+</style>

@@ -1,389 +1,114 @@
-<script>
-	// @ts-ignore
-	import Navbar from '../Navbar.svelte';
-	import { Heading, Tabs, TabItem } from 'flowbite-svelte';
-	import Socialbar from '../Socialbar.svelte';
-
-	/**
-	 * A helper function to make it easier to build complete DOI links.
-	 * E.g., doiLink('10.1038/s41467-024-47260-1') => 'https://doi.org/10.1038/s41467-024-47260-1'
-	 * @param {string} doi
-	 */
-	function doiLink(doi) {
-		return `https://doi.org/${doi}`;
-	}
-
-	let activeTab = 0; // if you want to programmatically control which tab is active
+<script lang="ts">
+	import Strings from '$lib/Strings.svelte';
+	import PaperCard from '$lib/PaperCard.svelte';
+	import { atoms, papers, patents } from '$lib/papers';
+	let lit = $state<string | null>(null);
+	const shown = $derived(papers.filter((p) => !lit || p.atom === lit));
 </script>
 
 <svelte:head>
-	<title>Publications &amp; Patents</title>
-	<meta
-		name="description"
-		content="Publications, conference proceedings, and patents of Will Lunden"
-	/>
+	<title>Papers and patents | Will Lunden</title>
+	<meta name="description" content="Publications, conference proceedings, and patents of Will Lunden" />
 </svelte:head>
 
-<Navbar activePage="publications" />
-
-<div class="m-6 mx-auto flex min-h-screen max-w-5xl flex-col pr-5 pl-5 text-left">
-	<Tabs style="default" class="mt-2">
-		<!-- Tab: Publications -->
-		<TabItem title="Publications" open={activeTab === 0} on:click={() => (activeTab = 0)}>
-			<!-- Publications Heading -->
-			<h1 class="mb-4 text-3xl">
-				<i class="fa fa-feather" aria-hidden="true"></i>
-				Publications
-			</h1>
-			<p class="mb-5 text-gray-700">
-				Here are my academic publications and conference proceedings related to quantum degenerate
-				gases and atomic timekeeping technology. Click on the DOI to view the full text.
-			</p>
-
-			<dl class="grid grid-cols-1 gap-y-5 text-gray-700 mb-12">
-				<!-- April 2024 (1) Laser cooling Sr to microkelvin temperature... -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Laser cooling Sr to microkelvin temperature with an integrated-photonics system
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: April 2024</p>
-						<a
-							href="https://arxiv.org/abs/2404.13210"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							arXiv:2404.13210
-						</a>
-					</dd>
-				</div>
-
-				<!-- April 2024 (2) Suppressing dipolar relaxation... -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Suppressing dipolar relaxation in thin layers of dysprosium atoms
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: April 2024</p>
-						<a
-							href={doiLink('10.1038/s41467-024-47260-1')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1038/s41467-024-47260-1
-						</a>
-					</dd>
-				</div>
-
-				<!-- August 2023 -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">Optical clocks at sea</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: August 2023</p>
-						<a
-							href={doiLink('10.1038/s41586-024-07225-2')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1038/s41586-024-07225-2
-						</a>
-					</dd>
-				</div>
-
-				<!-- 2023 (no month) -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Femtosecond-level time transfer enabled by low-loss integrated photonics
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: 2023</p>
-						<a
-							href={doiLink('10.1364/fio.2023.fth1b.3')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1364/fio.2023.fth1b.3
-						</a>
-					</dd>
-				</div>
-
-				<!-- May 2023 (1) Towards a Strontium Optical Clock System... -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Towards a Strontium Optical Clock System with Metasurface Optics and Integrated
-						Nonlinear Photonics
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: May 2023</p>
-						<a
-							href={doiLink('10.1364/cleo_si.2023.sm2k.2')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1364/cleo_si.2023.sm2k.2
-						</a>
-					</dd>
-				</div>
-
-				<!-- May 2023 (2) Alignment-free Sr MOT... -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Alignment-free Sr MOT with integrated metasurfaces for a compact Sr optical clock
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: May 2023</p>
-						<a
-							href={doiLink('10.1364/cleo_si.2023.sw4o.2')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1364/cleo_si.2023.sw4o.2
-						</a>
-					</dd>
-				</div>
-
-				<!-- April 2023 -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Integrating planar photonics for multi-beam generation and atomic clock packaging on
-						chip
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: April 2023</p>
-						<a
-							href={doiLink('10.1038/s41377-023-01081-x')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1038/s41377-023-01081-x
-						</a>
-					</dd>
-				</div>
-
-				<!-- May 2022 (1) Integrated Photonics for a Compact Strontium Optical Clock -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Integrated Photonics for a Compact Strontium Optical Clock
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: May 2022</p>
-						<a
-							href={doiLink('10.1364/cleo_si.2022.sf2k.7')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1364/cleo_si.2022.sf2k.7
-						</a>
-					</dd>
-				</div>
-
-				<!-- May 2022 (2) A scalable infrastructure... -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						A scalable infrastructure for strontium optical clocks
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: May 2022</p>
-						<a
-							href={doiLink('10.1364/cleo_si.2022.stu5o.1')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1364/cleo_si.2022.stu5o.1
-						</a>
-					</dd>
-				</div>
-
-				<!-- May 2021 -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Inverse Design of Visible Integrated Photonics for an Ultracold Strontium Optical Clock
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: May 2021</p>
-						<a
-							href={doiLink('10.1364/cleo_si.2021.sf2b.4')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1364/cleo_si.2021.sf2b.4
-						</a>
-					</dd>
-				</div>
-
-				<!-- June 2020 -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Enhancing the capture velocity of a Dy magneto-optical trap with two-stage slowing
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: June 2020</p>
-						<a
-							href={doiLink('10.1103/PhysRevA.101.063403')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1103/PhysRevA.101.063403
-						</a>
-					</dd>
-				</div>
-
-				<!-- March 2019 -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Interaction spectroscopy of a two-component Mott insulator
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: March 2019</p>
-						<a
-							href={doiLink('10.1103/PhysRevA.99.033612')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1103/PhysRevA.99.033612
-						</a>
-					</dd>
-				</div>
-
-				<!-- November 2017 -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Observation of two-beam collective scattering phenomena in a Bose-Einstein condensate
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: November 2017</p>
-						<a
-							href={doiLink('10.1103/PhysRevA.96.051603')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1103/PhysRevA.96.051603
-						</a>
-					</dd>
-				</div>
-
-				<!-- May 2014 -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Model for describing resonance-enhanced strong-field ionization with shaped ultrafast
-						laser pulses
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: May 2014</p>
-						<a
-							href={doiLink('10.1103/PHYSREVA.89.053403')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1103/PHYSREVA.89.053403
-						</a>
-					</dd>
-				</div>
-
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Discrimination between strong-field molecular ionization pathways using ultrafast pulse
-						shaping
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: May 2014</p>
-						<a
-							href={doiLink('10.1103/PHYSREVA.89.053404')}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="text-blue-700 hover:underline"
-						>
-							DOI:10.1103/PHYSREVA.89.053404
-						</a>
-					</dd>
-				</div>
-			</dl>
-		</TabItem>
-
-		<!-- Tab: Patents -->
-		<TabItem title="Patents" open={activeTab === 1} on:click={() => (activeTab = 1)}>
-			<!-- Patents Heading -->
-			<h1 class="mb-4 text-3xl">
-				<i class="fa fa-tools" aria-hidden="true"></i>
-				Patents
-			</h1>
-			<p class="mb-5 text-gray-700">
-				The following patents or patent applications are either active or pending.
-			</p>
-
-			<dl class="grid grid-cols-1 gap-y-5 text-gray-700 mb-5">
-				<!-- FREQUENCY REFERENCE IMMUNE TO LASER WAVELENGTH VARIATION... -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Frequency standard immune to laser wavelength variation and aging
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: 2023</p>
-						<p>Status: Active</p>
-					</dd>
-				</div>
-
-				<!-- VECTOR NOISE SUBTRACTION IN VAPOR CELL SPECTROSCOPY -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">
-						Vector noise subtraction in vapor cell spectroscopy
-					</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: 2023</p>
-						<p>Status: Active</p>
-					</dd>
-				</div>
-
-				<!-- ALGORITHMIC COIL DESIGN -->
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">Optical bench for spectroscopy</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: 2023</p>
-						<p>Status: Pending</p>
-					</dd>
-				</div>
-
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">Algorithmic coil design</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: 2023</p>
-						<p>Status: Pending</p>
-					</dd>
-				</div>
-
-				<div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-					<dt class="mb-1 font-semibold md:mb-0">Noise mitigation in vapor cell spectroscopy</dt>
-					<dd class="md:col-span-3">
-						<p class="mb-1">Date: 2023</p>
-						<p>Status: Pending</p>
-					</dd>
-				</div>
-
-				<!-- Compact atomic vapor source for quantum metrology
-                <div class="grid grid-cols-1 gap-x-2 md:grid-cols-4">
-                    <dt class="mb-1 font-semibold md:mb-0">Compact atomic vapor source for quantum metrology</dt>
-                    <dd class="md:col-span-3">
-                        <p class="mb-1">Date: 2024</p>
-                        <p>Pending</p>
-                    </dd>
-                </div> -->
-			</dl>
-		</TabItem>
-	</Tabs>
+<div class="top">
+	<h1>Papers</h1>
+	<p class="lede">
+		{papers.length} papers on quantum gases, atomic clocks and ultrafast lasers. Each atom responds to its own
+		colors of light, so the papers are colored to match. Pick an atom to see its work.
+	</p>
+</div>
+<div class="spectrum"><Strings {lit} /></div>
+<div class="filters" role="group" aria-label="Filter papers by atom">
+	<button aria-pressed={!lit} onclick={() => (lit = null)}><b>Everything</b><span>{papers.length} papers</span></button>
+	{#each Object.entries(atoms) as [key, a]}
+		<button style:--c={a.color} aria-pressed={lit === key} onclick={() => (lit = lit === key ? null : key)}>
+			<b>{a.name}</b><span>{a.note}</span>
+		</button>
+	{/each}
 </div>
 
-<Socialbar />
+<section class="band papers">
+	{#each shown as paper, i (paper.url)}<PaperCard {paper} lead={i === 0} />{/each}
+</section>
+
+<section class="band patents">
+	<h2>Patents</h2>
+	<ul>
+		{#each patents as p}<li><span>{p.title}</span><span class="status">{p.status}, 2023</span></li>{/each}
+	</ul>
+</section>
+
+<style>
+	.top {
+		display: grid;
+		gap: 1rem 4rem;
+		padding: 2.5rem var(--gutter);
+	}
+	.spectrum {
+		height: clamp(11rem, 30vh, 20rem);
+	}
+	.filters {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+		gap: 2px;
+		padding: 0 var(--gutter);
+	}
+	.filters button {
+		--c: var(--ink);
+		padding: 0.9rem 1rem;
+		text-align: left;
+		background: var(--panel);
+		cursor: pointer;
+		transition: background 0.2s;
+	}
+	.filters b {
+		display: block;
+		font-weight: 600;
+		color: color-mix(in oklab, var(--c) 80%, white);
+	}
+	.filters span {
+		font-size: 0.9rem;
+		color: var(--dim);
+	}
+	.filters button:hover {
+		background: color-mix(in oklab, var(--c) 18%, var(--panel));
+	}
+	.filters button[aria-pressed='true'] {
+		background: var(--c);
+	}
+	.filters button[aria-pressed='true'] :is(b, span) {
+		color: #0d0c10;
+	}
+	.papers {
+		display: grid;
+		gap: 1.25rem;
+		padding-top: 1.25rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+	}
+	.patents {
+		display: grid;
+		gap: 1.5rem 4rem;
+		background: var(--panel);
+	}
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0 2rem;
+		padding: 0.9rem 0;
+		border-bottom: 1px solid #ffffff1f;
+	}
+	.status {
+		color: var(--dim);
+	}
+	@media (min-width: 900px) {
+		.top {
+			grid-template-columns: 1fr 1.4fr;
+			align-items: end;
+		}
+		.patents {
+			grid-template-columns: 1fr 2fr;
+		}
+	}
+</style>

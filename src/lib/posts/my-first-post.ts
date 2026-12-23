@@ -1,6 +1,6 @@
-export const slug = 'whisky-exchange-ds-1';
-export const title = 'Some Simple Data Science with Whisky Exchange Data';
-export const date = '2025-02-01';
+export const slug = "whisky-exchange-ds-1";
+export const title = "Some Simple Data Science with Whisky Exchange Data";
+export const date = "2025-02-01";
 
 // Put actual HTML in backticks:
 export const content = `

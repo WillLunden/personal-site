@@ -1,616 +1,271 @@
-<script>
-	// Components
-	import Navbar from "../Navbar.svelte";
-	import Socialbar from "../Socialbar.svelte";
+<script lang="ts">
+	import { tick } from 'svelte';
+	import Video from '$lib/Video.svelte';
+	import { photos, videos } from '$lib/media';
 
-	// Flowbite-Svelte components
-	import { Tabs, TabItem, Gallery, Button } from "flowbite-svelte";
-
-	let photos = [
-		{
-			alt: "Metal portrait",
-			thumbnail: "/small/IMG_0024.jpg",
-			large: "/small/IMG_0024.jpg",
-			tags: ["portrait", "music"],
-		},
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_0873.jpg",
-			large: "/small/IMG_0873.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Metal portrait",
-			thumbnail: "/small/IMG_0028.jpg",
-			large: "/small/IMG_0028.jpg",
-			tags: ["portrait", "music"],
-		},
-		{
-			alt: "Metal portrait",
-			thumbnail: "/small/IMG_9864.jpg",
-			large: "/small/IMG_9864.jpg",
-			tags: ["music", "portrait"],
-		},
-		{
-			alt: "Metal portrait",
-			thumbnail: "/small/IMG_9857.jpg",
-			large: "/small/IMG_9857.jpg",
-			tags: ["music", "portrait"],
-		},
-		{
-			alt: "Iodine cells",
-			thumbnail: "/small/IMG_0029.jpg",
-			large: "/small/IMG_0029.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Iodine cell",
-			thumbnail: "/small/IMG_0040.jpg",
-			large: "/small/IMG_0040.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Metal portrait",
-			thumbnail: "/small/IMG_0040-2.jpg",
-			large: "/small/IMG_0040-2.jpg",
-			tags: ["portrait", "music"],
-		},
-		{
-			alt: "Metal Portrait",
-			thumbnail: "/small/IMG_0087.jpg",
-			large: "/small/IMG_0087.jpg",
-			tags: ["portrait", "music"],
-		},
-		{
-			alt: "Circuit",
-			thumbnail: "/small/IMG_0127.jpg",
-			large: "/small/IMG_0127.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Circuit",
-			thumbnail: "/small/IMG_0138.jpg",
-			large: "/small/IMG_0138.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Enclosure",
-			thumbnail: "/small/IMG_0143.jpg",
-			large: "/small/IMG_0143.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Enclosure",
-			thumbnail: "/small/IMG_0145.jpg",
-			large: "/small/IMG_0145.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Enclosure",
-			thumbnail: "/small/IMG_0153.jpg",
-			large: "/small/IMG_0153.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Metal Portrait",
-			thumbnail: "/small/IMG_0158.jpg",
-			large: "/small/IMG_0158.jpg",
-			tags: ["portrait", "music"],
-		},
-		{
-			alt: "Metal Portrait",
-			thumbnail: "/small/IMG_0163.jpg",
-			large: "/small/IMG_0163.jpg",
-			tags: ["portrait", "music"],
-		},
-		{
-			alt: "Metal Portrait",
-			thumbnail: "/small/IMG_0205.jpg",
-			large: "/small/IMG_0205.jpg",
-			tags: ["portrait", "music"],
-		},
-		{
-			alt: "Atomic Clock",
-			thumbnail: "/small/IMG_0246.jpg",
-			large: "/small/IMG_0246.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Atomic Clock",
-			thumbnail: "/small/IMG_0250.jpg",
-			large: "/small/IMG_0250.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Atomic Clock",
-			thumbnail: "/small/IMG_0252.jpg",
-			large: "/small/IMG_0252.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_0858.jpg",
-			large: "/small/IMG_0858.jpg",
-			tags: ["whisky"],
-		},
-
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_0860.jpg",
-			large: "/small/IMG_0860.jpg",
-			tags: ["whisky"],
-		},
-
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_0864.jpg",
-			large: "/small/IMG_0864.jpg",
-			tags: ["whisky"],
-		},
-
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_0920.jpg",
-			large: "/small/IMG_0920.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_0932.jpg",
-			large: "/small/IMG_0932.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_0950.jpg",
-			large: "/small/IMG_0950.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_0964.jpg",
-			large: "/small/IMG_0964.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_0996.jpg",
-			large: "/small/IMG_0996.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_1004.jpg",
-			large: "/small/IMG_1004.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_1013.jpg",
-			large: "/small/IMG_1013.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_1018.jpg",
-			large: "/small/IMG_1018.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Sign",
-			thumbnail: "/small/IMG_1025.jpg",
-			large: "/small/IMG_1025.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Pot Still",
-			thumbnail: "/small/IMG_1028.jpg",
-			large: "/small/IMG_1028.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Bottles",
-			thumbnail: "/small/IMG_1033.jpg",
-			large: "/small/IMG_1033.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Pot Stills",
-			thumbnail: "/small/IMG_1039.jpg",
-			large: "/small/IMG_1039.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Barrel",
-			thumbnail: "/small/IMG_1048.jpg",
-			large: "/small/IMG_1048.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Whisky Bottle",
-			thumbnail: "/small/IMG_1077.jpg",
-			large: "/small/IMG_1077.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Pot Stills",
-			thumbnail: "/small/IMG_1093.jpg",
-			large: "/small/IMG_1093.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Pot Stills",
-			thumbnail: "/small/IMG_1094.jpg",
-			large: "/small/IMG_1094.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Pot Stills",
-			thumbnail: "/small/IMG_1097.jpg",
-			large: "/small/IMG_1097.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Barrels",
-			thumbnail: "/small/IMG_1100.jpg",
-			large: "/small/IMG_1100.jpg",
-			tags: ["whisky"],
-		},
-
-		{
-			alt: "Barrels",
-			thumbnail: "/small/IMG_1124.jpg",
-			large: "/small/IMG_1124.jpg",
-			tags: ["whisky"],
-		},
-
-		{
-			alt: "Whisky",
-			thumbnail: "/small/IMG_1165.jpg",
-			large: "/small/IMG_1165.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Distillery",
-			thumbnail: "/small/IMG_1170.jpg",
-			large: "/small/IMG_1170.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Pot Stills",
-			thumbnail: "/small/IMG_1182.jpg",
-			large: "/small/IMG_1182.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Barrels",
-			thumbnail: "/small/IMG_1192.jpg",
-			large: "/small/IMG_1192.jpg",
-			tags: ["whisky"],
-		},
-		{
-			alt: "Iodine cell",
-			thumbnail: "/small/IMG_8946.jpg",
-			large: "/small/IMG_8946.jpg",
-			tags: ["physics"],
-		},
-		{
-			alt: "Music gear",
-			thumbnail: "/small/IMG_9634.jpg",
-			large: "/small/IMG_9634.jpg",
-			tags: ["music"],
-		},
-		{
-			alt: "Metal shirt",
-			thumbnail: "/small/IMG_9807.jpg",
-			large: "/small/IMG_9807.jpg",
-			tags: ["music"],
-		},
-		{
-			alt: "Metal portrait",
-			thumbnail: "/small/IMG_9842.jpg",
-			large: "/small/IMG_9842.jpg",
-			tags: ["music", "portrait"],
-		},
-		{
-			alt: "Metal portrait",
-			thumbnail: "/small/IMG_9856.jpg",
-			large: "/small/IMG_9856.jpg",
-			tags: ["music", "portrait"],
-		},
-
-		{
-			alt: "Metal portrait",
-			thumbnail: "/small/IMG_9932.jpg",
-			large: "/small/IMG_9932.jpg",
-			tags: ["music", "portrait"],
-		},
-		{
-			alt: "Metal portrait",
-			thumbnail: "/small/IMG_9937.jpg",
-			large: "/small/IMG_9937.jpg",
-			tags: ["music", "portrait"],
-		},
-		{
-			alt: "Metal portrait",
-			thumbnail: "/small/IMG_9995.jpg",
-			large: "/small/IMG_9995.jpg",
-			tags: ["music", "portrait"],
-		},
-		{
-			alt: "Enclosure",
-			thumbnail: "/small/IMG_9975.jpg",
-			large: "/small/IMG_9975.jpg",
-			tags: ["physics"],
-		},
+	const tags = [
+		['all', 'Everything'],
+		['physics', 'Physics'],
+		['portrait', 'Portraits'],
+		['music', 'Music'],
+		['whisky', 'Whisky']
 	];
+	let tag = $state('all');
+	const shown = $derived(tag === 'all' ? photos : photos.filter((p) => p.tags.includes(tag)));
 
-	let videos = [
-		{
-			title: "As I Am - Dream Theater Guitar Solo Cover",
-			url: "https://www.youtube.com/watch?v=OBeQtlYjT0A",
-			thumbnail: "https://img.youtube.com/vi/OBeQtlYjT0A/0.jpg",
-		},
-		{
-			title: "Contemporary Calamity - Guitar Playthrough",
-			url: "https://www.youtube.com/watch?v=7frXnOl8TKA",
-			thumbnail: "https://img.youtube.com/vi/7frXnOl8TKA/0.jpg",
-		},
-		{
-			title: "The Captain - Music Video",
-			url: "https://www.youtube.com/watch?v=bR1KBHGUt9Y",
-			thumbnail: "https://img.youtube.com/vi/bR1KBHGUt9Y/0.jpg",
-		},
-		{
-			title: "Guardians of the Multiverse - Guitar Playthrough",
-			url: "https://www.youtube.com/watch?v=z4w5TxZ3iiw",
-			thumbnail: "https://img.youtube.com/vi/z4w5TxZ3iiw/0.jpg",
-		},
-		{
-			title: "A Wizard Departs - Music Video",
-			url: "https://www.youtube.com/watch?v=lUv0DMid4m0",
-			thumbnail: "https://img.youtube.com/vi/lUv0DMid4m0/0.jpg",
-		},
-		{
-			title: "Equilibrium Guitars FT 8 Demo and Rundown",
-			url: "https://www.youtube.com/watch?v=y9jM5k8DCh8",
-			thumbnail: "https://img.youtube.com/vi/y9jM5k8DCh8/0.jpg",
-		},
-		{
-			title: "TCTWADMLC - Guitar Playthrough",
-			url: "https://www.youtube.com/watch?v=3p1N2yRG3rE",
-			thumbnail: "https://img.youtube.com/vi/3p1N2yRG3rE/0.jpg",
-		},
-		{
-			title: "Flight of the Quetzalcoatlus - Guitar Playthrough",
-			url: "https://www.youtube.com/watch?v=QyvERmmC62o",
-			thumbnail: "https://img.youtube.com/vi/QyvERmmC62o/0.jpg",
-		},
-		{
-			title: "A Prison of Ice - Guitar Playthrough",
-			url: "https://www.youtube.com/watch?v=kKHj4TcpGlA",
-			thumbnail: "https://img.youtube.com/vi/kKHj4TcpGlA/0.jpg",
-		},
-		{
-			title: "Flight of the Quetzalcoatlus - Livestream Performance",
-			url: "https://www.youtube.com/watch?v=R8qBNRUh1_A",
-			thumbnail: "https://img.youtube.com/vi/R8qBNRUh1_A/0.jpg",
-		},
-		{
-			title: "Potroast the Rhinoman - Guitar Playthrough",
-			url: "https://www.youtube.com/watch?v=61ssx8YXQbM",
-			thumbnail: "https://img.youtube.com/vi/61ssx8YXQbM/0.jpg",
-		},
-		{
-			title: "When a Meganeura Flies - Guitar Playthrough",
-			url: "https://www.youtube.com/watch?v=hKMGHjR-mDg",
-			thumbnail: "https://img.youtube.com/vi/hKMGHjR-mDg/0.jpg",
-		},
-	];
+	let dialog: HTMLDialogElement;
+	let at = $state<number | null>(null);
+	let morph = $state<string | null>(null); // the thumbnail that grows into the viewer
+	let touchX = 0;
 
-	let activeTab = 0; // to control which tab is active
-
-	let selectedTag = "all"; // Start with 'all' or any default
-	let currentPage = 1;
-	let pageSize = 6;
-
-	$: filteredPhotos =
-		selectedTag === "all"
-			? photos
-			: photos.filter((p) => p.tags.includes(selectedTag));
-
-	// Total pages based on how many photos match the selected tag
-	$: totalPages = Math.ceil(filteredPhotos.length / pageSize);
-
-	$: pagedPhotos = filteredPhotos.slice(
-		(currentPage - 1) * pageSize,
-		currentPage * pageSize,
-	);
-
-	// Map these paged photos to the structure the <Gallery> expects
-	$: galleryItems = pagedPhotos.map((p) => ({
-		src: p.thumbnail,
-		alt: p.alt,
-		large: p.large,
-	}));
-
-	// Helper functions
-	/**
-	 * @param {string} tag
-	 */
-	function setFilter(tag) {
-		selectedTag = tag;
-		currentPage = 1; // reset to page 1 whenever filter changes
+	// Run a state change as a view transition where supported, or just run it.
+	async function transition(change: () => void) {
+		const run = async () => {
+			change();
+			await tick();
+		};
+		if (document.startViewTransition) await document.startViewTransition(run).finished;
+		else await run();
 	}
-
-	/**
-	 * @param {number} page
-	 */
-	function goToPage(page) {
-		currentPage = page;
+	async function show(i: number) {
+		morph = shown[i].id;
+		await tick();
+		await transition(() => {
+			morph = null;
+			at = i;
+			dialog.showModal();
+		});
+	}
+	async function close() {
+		if (at === null) return;
+		const id = shown[at].id;
+		document.getElementById(id)?.scrollIntoView({ block: 'nearest' });
+		await transition(() => {
+			at = null;
+			morph = id;
+			dialog.close();
+		});
+		morph = null;
+	}
+	const step = (d: number) => {
+		if (at !== null) at = (at + d + shown.length) % shown.length;
+	};
+	function key(e: KeyboardEvent) {
+		if (e.key === 'ArrowRight') step(1);
+		if (e.key === 'ArrowLeft') step(-1);
+		if (e.key === 'Escape') {
+			e.preventDefault();
+			close();
+		}
 	}
 </script>
 
 <svelte:head>
-	<title>Photos &amp; Videos</title>
-	<meta name="description" content="Photo and video gallery" />
+	<title>Photos and videos | Will Lunden</title>
+	<meta name="description" content="Photography and video by Will Lunden" />
 </svelte:head>
 
-<Navbar activePage="photo-video" />
-
-<div class="m-6 mx-auto flex max-w-5xl flex-col justify-center text-center">
-	<h1 class="mb-4 text-4xl">
-		<i class="fa fa-camera" aria-hidden="true"></i>
-		Photos &amp; Videos
-	</h1>
-	<p class="text-lg">
-		Photography, videography, and animation have been hobbies of mine for
-		years. While I mostly do it for fun, I've also shot for live bands,
-		scientific journals, product features, and more. I primarily use a Canon
-		6D DSLR.
+<div class="top">
+	<h1>Photos</h1>
+	<p class="lede">
+		I've shot for live bands, scientific journals and product features, but mostly for fun. I primarily use
+		a Canon 6D. <a href="#videos">Videos are further down.</a>
 	</p>
-
-	<Tabs style="default" class="mt-4">
-		<TabItem
-			title="Photos"
-			open={activeTab === 0}
-			on:click={() => (activeTab = 0)}
-		>
-			<div
-				class="mx-auto mt-4 mb-3 flex flex-wrap items-center justify-center gap-3"
-			>
-				<Button
-					pill
-					size="xl"
-					outline={selectedTag !== "all"}
-					on:click={() => setFilter("all")}
-					class={selectedTag === "all"
-						? "bg-blue-500 text-white"
-						: ""}
-				>
-					All Items
-				</Button>
-				<Button
-					pill
-					size="xl"
-					outline={selectedTag !== "physics"}
-					on:click={() => setFilter("physics")}
-					class={selectedTag === "physics"
-						? "bg-blue-500 text-white"
-						: ""}
-				>
-					Physics
-				</Button>
-				<Button
-					pill
-					size="xl"
-					outline={selectedTag !== "portrait"}
-					on:click={() => setFilter("portrait")}
-					class={selectedTag === "portrait"
-						? "bg-blue-500 text-white"
-						: ""}
-				>
-					Portraits
-				</Button>
-				<Button
-					pill
-					size="xl"
-					outline={selectedTag !== "music"}
-					on:click={() => setFilter("music")}
-					class={selectedTag === "music"
-						? "bg-blue-500 text-white"
-						: ""}
-				>
-					Music
-				</Button>
-				<Button
-					pill
-					size="xl"
-					outline={selectedTag !== "whisky"}
-					on:click={() => setFilter("whisky")}
-					class={selectedTag === "whisky"
-						? "bg-blue-500 text-white"
-						: ""}
-				>
-					Whisky
-				</Button>
-				<!-- <Button
-					pill
-					size="xl"
-					outline={selectedTag !== 'other'}
-					on:click={() => setFilter('other')}
-					class={selectedTag === 'other' ? 'bg-blue-500 text-white' : ''}
-				>
-					Other
-				</Button> -->
-			</div>
-
-			<Gallery
-				items={[]}
-				class="min-h-5xlmax-w-5xl m-auto grid-cols-2 flex-col items-center justify-center gap-4 text-center md:grid-cols-3"
-			>
-				{#each galleryItems as item, index}
-					<a
-						href={item.large}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="block"
-					>
-						<img
-							src={item.src}
-							alt={item.alt}
-							class="rounded shadow-md"
-						/>
-					</a>
-				{/each}
-			</Gallery>
-
-			{#if totalPages > 1}
-				<div
-					class="mt-4 mb-6 flex flex-wrap items-center justify-center gap-2"
-				>
-					{#each Array(totalPages) as _, index}
-						<!-- index starts at 0, so page is index+1 -->
-						<Button
-							color={currentPage === index + 1 ? "dark" : "none"}
-							on:click={() => goToPage(index + 1)}
-						>
-							{index + 1}
-						</Button>
-					{/each}
-				</div>
-			{/if}
-		</TabItem>
-
-		<!-- Videos Tab -->
-		<TabItem title="Videos" on:click={() => (activeTab = 1)}>
-			<h2 class="mt-4 mb-6 text-2xl font-semibold">Videos</h2>
-			<p class="mb-6 text-lg">
-				Here are some videos I've produced and/or performed in over the
-				years. Most of them are guitar playthroughs, but there are also
-				music videos and gear demos.
-			</p>
-			<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-				{#each videos as vid}
-					<div class="flex flex-col items-center justify-center">
-						<a
-							href={vid.url}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<img
-								src={vid.thumbnail}
-								alt={vid.title}
-								class="mb-2 rounded shadow-md"
-							/>
-						</a>
-						<p class="text-center text-gray-800">{vid.title}</p>
-					</div>
-				{/each}
-			</div>
-		</TabItem>
-	</Tabs>
 </div>
 
-<!-- Social bar at the bottom -->
-<Socialbar />
+<div class="filters" role="group" aria-label="Filter photos">
+	{#each tags as [id, label]}
+		<button aria-pressed={tag === id} onclick={() => transition(() => (tag = id))}>{label}</button>
+	{/each}
+</div>
+
+<div class="wall">
+	{#each shown as p, i (p.id)}
+		<button
+			id={p.id}
+			style:--r={p.w / p.h}
+			style:view-transition-name={morph === p.id ? 'photo' : undefined}
+			onclick={() => show(i)}
+			aria-label="Enlarge: {p.alt}"
+		>
+			<img src="/thumb/{p.id}.webp" alt="" width={p.w} height={p.h} loading={i < 8 ? 'eager' : 'lazy'} />
+		</button>
+	{/each}
+</div>
+
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<dialog
+	bind:this={dialog}
+	aria-label="Photo viewer"
+	onkeydown={key}
+	oncancel={(e) => {
+		e.preventDefault();
+		close();
+	}}
+	ontouchstart={(e) => (touchX = e.touches[0].clientX)}
+	ontouchend={(e) => {
+		const d = e.changedTouches[0].clientX - touchX;
+		if (Math.abs(d) > 50) step(d < 0 ? 1 : -1);
+	}}
+>
+	{#if at !== null}
+		{@const p = shown[at]}
+		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+		<div class="stage" onclick={(e) => e.target === e.currentTarget && close()}>
+			<!-- The thumbnail sits behind as a placeholder while the full file loads. -->
+			{#key p.id}
+				<img
+					src="/small/{p.id}.jpg"
+					alt={p.alt}
+					width={p.w}
+					height={p.h}
+					style:background-image="url(/thumb/{p.id}.webp)"
+					style:--r={p.w / p.h}
+				/>
+			{/key}
+		</div>
+		<div class="bar">
+			<p>{p.alt}</p>
+			<span>{at + 1} of {shown.length}</span>
+			<button onclick={() => step(-1)}>Previous</button>
+			<button onclick={() => step(1)}>Next</button>
+			<button onclick={close}>Close</button>
+		</div>
+	{/if}
+</dialog>
+
+<section class="band" id="videos">
+	<h2>Videos</h2>
+	<p class="lede">Guitar playthroughs, music videos and gear demos I've produced or performed in.</p>
+	<div class="grid3">
+		{#each videos as v}<Video {...v} />{/each}
+	</div>
+</section>
+
+<style>
+	.top {
+		display: grid;
+		gap: 1rem 4rem;
+		padding: 2.5rem var(--gutter) 1.5rem;
+	}
+	.filters {
+		position: sticky;
+		top: 3.7rem;
+		z-index: 5;
+		display: flex;
+		overflow-x: auto;
+		gap: 1.6rem;
+		padding: 0.4rem var(--gutter);
+		background: var(--bg);
+	}
+	.filters button {
+		flex: none;
+		min-height: 2.75rem;
+		color: var(--dim);
+		cursor: pointer;
+	}
+	.filters button:hover,
+	.filters button[aria-pressed='true'] {
+		color: var(--ink);
+	}
+	.filters button[aria-pressed='true'] {
+		box-shadow: inset 0 -2px var(--ink);
+	}
+	/* Keeps the last row from stretching. */
+	.wall::after {
+		content: '';
+		flex: 1000 1 0;
+	}
+	.wall button {
+		overflow: hidden;
+		background: var(--panel);
+		cursor: zoom-in;
+		scroll-margin: 8rem 0 1rem;
+	}
+	.wall img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	.wall button:hover img {
+		scale: 1.05;
+	}
+	.wall button:focus-visible {
+		outline-offset: -4px;
+	}
+	dialog {
+		width: 100vw;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		background: #060508;
+		color: var(--ink);
+	}
+	dialog[open] {
+		display: flex;
+		flex-direction: column;
+	}
+	.stage {
+		flex: 1;
+		min-height: 0;
+		display: grid;
+		place-items: center;
+		cursor: zoom-out;
+	}
+	.stage img {
+		width: min(100vw, calc((100dvh - 4.5rem) * var(--r)));
+		height: auto;
+		background-size: cover;
+		view-transition-name: photo;
+		cursor: default;
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 0 1.4rem;
+		min-height: 4.5rem;
+		padding: 0 var(--gutter);
+	}
+	.bar p {
+		flex: 1;
+		line-height: 1.3;
+	}
+	.bar span {
+		color: var(--dim);
+	}
+	.bar button {
+		min-height: 2.75rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	#videos {
+		scroll-margin-top: 6rem;
+	}
+	#videos .lede {
+		margin: 0.8rem 0 2rem;
+	}
+	:global(::view-transition-group(photo)) {
+		animation-duration: 0.35s;
+		animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	@media (min-width: 900px) {
+		.top {
+			grid-template-columns: 1fr 1.4fr;
+			align-items: end;
+		}
+	}
+	@media (max-width: 900px) {
+		.filters {
+			top: 3.9rem;
+		}
+	}
+	@media (max-width: 600px) {
+		.bar {
+			gap: 0 1rem;
+		}
+		.bar span {
+			display: none;
+		}
+	}
+</style>
