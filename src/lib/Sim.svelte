@@ -147,6 +147,50 @@
 				g.stroke();
 			}
 		},
+		// A vapor cell with laser beams crossing it both ways; atoms flash as they pass through the light.
+		vapor(g, w, h, t) {
+			const x0 = w * 0.22, cw = w * 0.56, y0 = h * 0.26, ch = h * 0.48, y = h / 2, b = h * 0.05;
+			g.lineWidth = b * 2;
+			seg(g, 0, y, w, y, 0.14);
+			g.lineWidth = 2;
+			g.globalAlpha = 0.9;
+			g.strokeRect(x0, y0, cw, ch);
+			for (const k of [-1, 1])
+				for (let i = 0; i < 5; i++) {
+					const p = (t * 0.16 + i / 5) % 1;
+					dot(g, w * (k > 0 ? p : 1 - p), y + k * b * 0.5, 2.2, 1);
+				}
+			// Straight flight with bounces off the walls: a triangle wave in each direction.
+			const tri = (v: number) => 1 - Math.abs((v % 2) - 1);
+			for (let i = 0; i < 80; i++) {
+				const x = x0 + 5 + (cw - 10) * tri(rnd(i) * 2 + t * (0.05 + 0.16 * rnd(i + 100)));
+				const ay = y0 + 5 + (ch - 10) * tri(rnd(i + 200) * 2 + t * (0.08 + 0.22 * rnd(i + 300)));
+				const lit = Math.abs(ay - y) < b;
+				dot(g, x, ay, lit ? 2.8 : 1.6, lit ? 1 : 0.4);
+			}
+		},
+		// Cold atoms settling into the layers of a standing wave of light.
+		lattice(g, w, h, t) {
+			const n = 13, cx = w / 2, cy = h / 2, u = t % 9;
+			const waist = (x: number) => h * (0.17 + 0.16 * ((x - cx) / (w / 2)) ** 2);
+			const load = 1 - exp(-u * 0.9), show = min(1, u * 2, (9 - u) * 2);
+			g.lineWidth = 1.5;
+			for (const k of [-1, 1]) curve(g, w, (x) => cy + k * waist(x), 0.4);
+			for (let i = 0; i < n; i++) {
+				const x = w * ((i + 0.5) / n);
+				g.globalAlpha = 0.16;
+				g.beginPath();
+				g.ellipse(x, cy, w * 0.022, waist(x), 0, 0, TAU);
+				g.fill();
+			}
+			for (let i = 0; i < 150; i++) {
+				const site = 2 + Math.floor(rnd(i) * (n - 4)), a = rnd(i + 100) * TAU;
+				const r = rnd(i + 300) * h * 0.13;
+				const sx = w * ((site + 0.5) / n) + sin(t * 5 + i) * w * 0.006, sy = cy + sin(a + t * 0.8) * r;
+				const fx = cx + cos(a) * w * 0.3 * rnd(i + 500), fy = cy + sin(a) * h * 0.42 * rnd(i + 700);
+				dot(g, fx + (sx - fx) * load, fy + (sy - fy) * load, 1.6, 0.9 * show);
+			}
+		},
 		// Fast atoms from the left braked twice, then caught.
 		slowing(g, w, h, t) {
 			const tx = w * 0.78, y = h / 2;
